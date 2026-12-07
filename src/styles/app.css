@@ -1,0 +1,17 @@
+/* Estilos do app (fora do beUI). Só acrescenta a fonte serifada dos enunciados. */
+@import "@fontsource-variable/source-serif-4";
+@theme { --font-serif: "Source Serif 4 Variable", Georgia, serif; }
+:where(textarea) { font: inherit; }
+:where(input[type="range"]) { accent-color: var(--primary); }
+
+/* Riscar: traço vermelho que corre linha a linha sobre a alternativa. */
+.risco {
+  background-image: linear-gradient(var(--danger), var(--danger));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size 320ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms;
+}
+.risco.on { background-size: 100% 2px; }
